@@ -26,8 +26,6 @@ app.get("/notes", (req,res)=>
 })
 
 
-
-
 app.post("/notes",(req,res)=>
 {
     // console.log(req.body)
@@ -38,7 +36,6 @@ app.post("/notes",(req,res)=>
         message:"note posted successfully"
     });
 })
-
 
 
 app.delete('/notes/:index', (req,res)=>
