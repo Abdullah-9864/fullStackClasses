@@ -2,6 +2,8 @@
 // console.log(catMe());
 
 const express = require("express");
+
+const noteModel=requrie("./models/note.model");
 const app = express();
 
 app.use(express.json())
