@@ -30,6 +30,59 @@ app.post("/notes", async(req,res)=>
     console.log(data);
 })
 
+
+app.get('/notes', async(req,res)=>
+{
+    const notes=await noteModel.find({
+        // title:"test title 1"
+    })
+
+
+    // find always gives you either an array or array of objects
+    // find one gives you object or null
+
+    res.status(200).json(
+        {
+            message:"Notes fetched successfully",
+            notes:notes
+        }
+    )
+})
+
+
+app.delete('/notes/:id',async(req,res)=>
+{
+    const id=req.params.id
+    await noteModel.findOneAndDelete(
+        {
+            _id:id
+        }
+    )
+    res.status(200).json(
+        {
+            message:"note deleted successfully"
+        }
+    )
+})
+
+
+app.patch('/notes/:id', async(req,res)=>
+{
+    const id=req.params.id;
+    const desc=req.body.description;
+
+    await noteModel.findOneAndUpdate({_id:id},{description:desc})
+
+    res.status(200).json(
+        {
+            message:"note updated successfully" 
+        }
+    )
+})
+
+
+
+
 // app.get("/notes", (req,res)=>
 // {
 //     res.status(200).json({
