@@ -1,20 +1,3 @@
-// const imageKit=require("@imagekit/nodejs")
-// const ImageKit=new imageKit({
-//         privateKey:"private_IrU8FkZgT5b+wKUN5+YWAYSzaDo="
-
-//     })
-
-
-// async function uploadFile(buffer){
-//     const result=await ImageKit.client.upload({
-//         file:buffer,
-//         fileName:"image.jpg"
-//     })
-
-// }
-
-
-// module.exports=uploadFile
 
 
 
@@ -28,12 +11,25 @@ const imagekit = new ImageKit({
 });
 
 async function uploadFile(buffer) {
+
+    // console.log(buffer);
     const result = await imagekit.files.upload({
         file: await toFile(buffer, "image.jpg"),
+        file:buffer.toString("base64"),
         fileName: "image.jpg"
     });
+
+    console.log(result);
+
+
 
     return result;
 }
 
 module.exports = uploadFile;
+
+
+
+
+
+
