@@ -1,16 +1,18 @@
 import React from 'react'
 
-const createPost = () => {
+const CreatePost = () => {
   return (
-    <section classname='create-post-section'>
+    <section className='create-post-section'>
         <h1>create post</h1>
 
         <form action="">
-            <input type="file" />
+            <input type="file" name="image" accept="image/*" />
+            <input type="text" name="caption" required/>
+            <button type='submit'>submit</button>
         </form>
 
     </section>
   )
 }
 
-export default createPost
+export default CreatePost
