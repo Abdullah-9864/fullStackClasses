@@ -5,7 +5,7 @@ const CreatePost = () => {
     <section className='create-post-section'>
         <h1>create post</h1>
 
-        <form action="">
+        <form>
             <input type="file" name="image" accept="image/*" />
             <input type="text" name="caption" required/>
             <button type='submit'>submit</button>
