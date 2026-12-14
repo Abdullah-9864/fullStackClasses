@@ -6,6 +6,7 @@ const App = () => {
     <Router>
       <Routes>
         <Route path='/' element={<h1>Hello world</h1>}/>
+        <Route path='/about' element={<h1>about us</h1>}/>
       </Routes>
     </Router>
   )
