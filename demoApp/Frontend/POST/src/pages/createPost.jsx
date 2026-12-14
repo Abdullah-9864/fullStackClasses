@@ -1,5 +1,3 @@
-import React from 'react'
-
 const CreatePost = () => {
   return (
     <section className='create-post-section'>
@@ -15,4 +13,4 @@ const CreatePost = () => {
   )
 }
 
-export default CreatePost
+export default CreatePost;
